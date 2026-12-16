@@ -1,24 +1,21 @@
-import java.util.*;
-
 class Solution {
     public List<List<Integer>> generate(int numRows) {
-        List<List<Integer>> ans = new ArrayList<>();
-
-        for (int i = 0; i < numRows; i++) {
-            List<Integer> row = new ArrayList<>();
-
-            for (int j = 0; j <= i; j++) {
-                if (j == 0 || j == i) {
-                    row.add(1);
-                } else {
-                    List<Integer> prev = ans.get(i - 1);
-                    row.add(prev.get(j - 1) + prev.get(j));
-                }
+        List<List<Integer>> triangle = new ArrayList<>();
+        
+        for (int row = 1; row <= numRows; row++) {
+            List<Integer> currentRow = new ArrayList<>();
+            long res = 1; // Use long to prevent integer overflow on larger rows
+            currentRow.add(1); // Every row starts with 1
+            
+            for (int col = 1; col < row; col++) {
+                res = res * (row - col);
+                res = res / col;
+                currentRow.add((int) res);
             }
-
-            ans.add(row);
+            
+            triangle.add(currentRow);
         }
-
-        return ans;
+        
+        return triangle;
     }
 }
